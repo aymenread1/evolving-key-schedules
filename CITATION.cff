@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Evolving Key Schedules Offline: code and data"
 authors:
-  - family-names: Mohammed
-    given-names: Ayman E.
+  - family-names: Suliman
+    given-names: Ayman A. M.
 version: 1.0.0
 date-released: 2026-11-23
 license: MIT
