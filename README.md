@@ -2,7 +2,7 @@
 
 Code, parameters, seeds and raw results for the article
 **"Evolving Key Schedules Offline: A Cost-Aware Genetic Design of Deterministic, Nonlinear Round-Key Generation for Block Ciphers"**
-by Ayman E. Mohammed (manuscript under review).
+by Ayman A. M. Suliman (manuscript under review).
 
 A genetic algorithm (GA) is run **once, at design time**, to choose the parameters of GAKS, a deterministic,
 invertible and nonlinear key-schedule family (crossover, two-way linear mixing, a partial S-box layer and
