@@ -10,7 +10,7 @@ step constants). The primary case study is **GIFT-64-128**, whose original key s
 PRESENT-80 is a second case study, and DES is kept as a baseline (appendix of the article).
 
 ## Requirements
-Python 3.10+ with `numpy`, `scipy` (>= 1.11 for the MILP part) and `matplotlib`; a C compiler for `c_bench/`.
+Python 3.10+ with `numpy`, `scipy` (>= 1.11 for the MILP part), `matplotlib` and `python-sat` (PySAT, for the SAT related-key model); a C compiler for `c_bench/`.
 
 ```
 pip install -r requirements.txt
@@ -23,7 +23,6 @@ SEED=7 POP=60 GENS=70 SUFFIX=_nb2_s7 python3 gift_design.py   # design-time GA -
 python3 gift_evaluate.py nb2_s7    # validation rule (final w = 9) and E1-E11 -> results/gift/eval.json
 python3 gift_linear.py             # exact GF(2) S-box bypass length -> results/gift/linear_bypass.json
 python3 gift_ablation.py           # cost-matched ablation -> results/gift/ablation.json
-pip install python-sat             # SAT model of related-key characteristics (CaDiCaL 1.9.5)
 python3 gift_sat.py sk-orig 1,2,3,4,5,6,7,8,9           # single-key optima (designers' bounds)
 python3 gift_sat.py rk-orig 1,2,3,4,5,6,7,8,9,10,11,12  # related-key, original schedule
 python3 gift_sat.py rk-gaks-free 1,2,3,4,5,6,7,8,9 600  # GAKS-GIFT blocks starting where K1 is read
@@ -43,7 +42,9 @@ alpha = (61, 46), beta = (26, 11), S-box mask `0x00470080` (5 S-boxes per step),
 
 Related-key bounds (minimum active S-boxes, `results/gift/sat_rk.json`): 7/8/9 rounds need 3/4/6 with the
 original schedule and 6/11/>=13 with GAKS-GIFT (free-start blocks, warm-up excluded); full-cipher lower bound
-43 versus 26 active S-boxes.
+43 versus 26 active S-boxes. The solver time of every instance is stored in the `seconds` field of
+`results/gift/sat_rk.json` (single-threaded CaDiCaL 1.9.5); together the instances of the related-key table take about 42 minutes,
+most of it in the 8- and 9-round GAKS-GIFT blocks (100-390 s each) and the 12-round original instance (450 s).
 
 ## Reproduce: DES and PRESENT-80
 ```
